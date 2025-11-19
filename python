@@ -1,0 +1,58 @@
+# Program Review Kuliner Sederhana
+# Dibuat oleh Grok (AI)
+
+reviews = []  # List untuk menyimpan review (sementara dalam memori)
+
+def tambah_review():
+    nama = input("Masukkan nama makanan/restoran: ")
+    rating = int(input("Masukkan rating (1-5): "))
+    komentar = input("Masukkan komentar: ")
+    if 1 <= rating <= 5:
+        reviews.append({"nama": nama, "rating": rating, "komentar": komentar})
+        print("Review berhasil ditambahkan!\n")
+    else:
+        print("Rating harus antara 1-5.\n")
+
+def lihat_reviews():
+    if not reviews:
+        print("Belum ada review.\n")
+        return
+    print("Daftar Review:")
+    for i, review in enumerate(reviews, 1):
+        print(f"{i}. {review['nama']} - Rating: {review['rating']}/5 - Komentar: {review['komentar']}")
+    print()
+
+def cari_review():
+    nama_cari = input("Masukkan nama makanan/restoran yang dicari: ")
+    hasil = [r for r in reviews if nama_cari.lower() in r['nama'].lower()]
+    if hasil:
+        print("Hasil Pencarian:")
+        for review in hasil:
+            print(f"{review['nama']} - Rating: {review['rating']}/5 - Komentar: {review['komentar']}")
+    else:
+        print("Tidak ditemukan review dengan nama tersebut.")
+    print()
+
+def menu():
+    while True:
+        print("Menu Review Kuliner:")
+        print("1. Tambah Review")
+        print("2. Lihat Semua Review")
+        print("3. Cari Review")
+        print("4. Keluar")
+        pilihan = input("Pilih opsi (1-4): ")
+        if pilihan == "1":
+            tambah_review()
+        elif pilihan == "2":
+            lihat_reviews()
+        elif pilihan == "3":
+            cari_review()
+        elif pilihan == "4":
+            print("Terima kasih telah menggunakan program ini!")
+            break
+        else:
+            print("Pilihan tidak valid. Coba lagi.\n")
+
+# Jalankan program
+if __name__ == "__main__":
+    menu()
